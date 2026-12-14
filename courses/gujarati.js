@@ -546,6 +546,11 @@ function gjPlay(box,rate){if(GJ_A){GJ_A.onended=null;GJ_A.pause()}const fs=box.d
   const next=()=>{if(i>=fs.length){box.querySelectorAll('.btn').forEach(b=>b.classList.remove('on'));return}const a=new Audio(fs[i++]);a.playbackRate=rate;a.preservesPitch=true;GJ_A=a;a.onended=()=>setTimeout(next,450);
     a.onerror=()=>{if(!box.querySelector('.note'))box.insertAdjacentHTML('beforeend','<span class="note"> The audio clip failed to load.</span>')};a.play().catch(()=>{})};next()}
 document.addEventListener('click',e=>{const b=e.target.closest('.gsay [data-sp]');if(!b)return;e.preventDefault();e.stopPropagation();const box=b.closest('.gsay');box.querySelectorAll('.btn').forEach(x=>x.classList.toggle('on',x===b));gjPlay(box,+b.dataset.sp)},true);
+// a listening question plays its clip once, as soon as it appears; ▶ Play / Slow replay it
+const GJ_AUTO=new WeakSet();
+function gjAuto(){if(typeof cur==='undefined'||!cur||cur.ph==='teach')return;const q=cur.q||(cur.qs&&cur.qs[cur.i])||(cur.items&&cur.items[cur.i]&&cur.items[cur.i].q);if(!q||typeof q!=='object'||GJ_AUTO.has(q))return;
+  const box=document.querySelector('#run .stp.now .q .gsay')||[...document.querySelectorAll('#run .q .gsay')].pop();if(!box)return;GJ_AUTO.add(q);const b=box.querySelector('[data-sp="1"]');if(b)b.classList.add('on');gjPlay(box,1)}
+(()=>{const r=document.getElementById('run');if(!r)return;let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(gjAuto,60)}).observe(r,{childList:true,subtree:true})})();
 // P plays the current question's clip (when you're not typing)
 document.addEventListener('keydown',e=>{if(e.key!=='p'&&e.key!=='P')return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t.tagName==='INPUT'||t.tagName==='TEXTAREA')return;const b=document.querySelector('#run .stp.now .gsay [data-sp="1"], #run .card .gsay [data-sp="1"]');if(b){e.preventDefault();b.click()}});
 // milestones: the Plan table shows live progress
