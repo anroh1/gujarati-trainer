@@ -191,7 +191,7 @@ const gjNear=(l,pool)=>{const near=CONF[l[0]]?pool.filter(x=>x[0]===CONF[l[0]]):
 function gjLetterQ(l,dir,pool=L_ALL){const w=gjNear(l,pool);
   return dir?mcq(`Which letter says ${rm(l[1])} (${l[2]})?`,l[0],w.map(x=>x[0]),[`${rm(l[1])} = ${gu(l[0])}: ${l[2]}.${CONF[l[0]]?` Don't mix it up with ${gu(CONF[l[0]])}.`:''} ${say(l[0])}`])
    :mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],w.map(x=>x[1]),[`${gu(l[0])} = ${lSay(l)}. ${say(l[0])}`])}
-function gjSoundQ(l){const w=gjNear(l,L_ALL);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w.map(x=>x[0]),[`You heard ${gu(l[0])}: ${lSay(l)}.`])}
+function gjSoundQ(l){const w=gjNear(l,L_ALL).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
 const gjWordRomQ=(w,pool)=>gjQ(`How do you say ${gu(w)}?`,gjRom(w),[...gjMut(w).map(gjRom),...shuf(pool).slice(0,3).map(gjRom)],[`${gu(w)} = ${rm(gjRom(w))}.`]);
 
 // ---------- coverage parts: each item must be answered right `cover` times before the part ends ----------
@@ -199,7 +199,7 @@ const gjWordRomQ=(w,pool)=>gjQ(`How do you say ${gu(w)}?`,gjRom(w),[...gjMut(w).
 const ckp=(n,t,items,gi,cover=2)=>({n,t,items,gi,cover,g:()=>gi(pick(items),R(0,cover))});
 const LS=s=>s.split(' ').map(x=>{const l=L_ALL.find(y=>y[0]===x);if(!l)throw Error('no letter '+x);return l});
 function gjLetterItem(l,n,pool){if(n%2===0)return gjLetterQ(l,false,pool);if(Math.random()<.5)return gjLetterQ(l,true,pool);
-  const w=gjNear(l,pool);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w.map(x=>x[0]),[`You heard ${gu(l[0])}: ${lSay(l)}.`])}
+  const w=gjNear(l,pool).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
 const lettersKP=(n,t,ls,pool,cover=2)=>ckp(n,t,ls,(l,k)=>gjLetterItem(l,k,pool),cover);
 // vowel signs: n even = read the syllable, n odd = find the written syllable
 function gjMatraItem(m,n,set){const c=pick(CONS),s=c[0]+m[0],oth=set.filter(x=>x!==m);
@@ -229,8 +229,19 @@ const GJ_TRAPX=(()=>{const g=['n','m','f'].map(x=>GJ_TRAP.filter(y=>y[1]===x)),o
 const GJ_LOOK=[['ઘ','ધ'],['ભ','મ'],['પ','ષ'],['ટ','ઠ'],['ડ','ઢ'],['ક','ફ'],['ળ','લ'],['બ','વ'],['દ','ડ'],['ય','થ'],['ત','ભ'],['ગ','ર']];
 const GJ_LOOK1=GJ_LOOK.slice(0,6),GJ_LOOK2=GJ_LOOK.slice(6);
 const GJ_SOUND1=[['ક','ખ'],['ગ','ઘ'],['ચ','છ'],['જ','ઝ'],['પ','ફ'],['બ','ભ'],['ત','થ'],['દ','ધ']],GJ_SOUND2=[['ટ','ત'],['ઠ','થ'],['ડ','દ'],['ઢ','ધ'],['ણ','ન'],['ળ','લ']],GJ_SOUNDP=[...GJ_SOUND1,...GJ_SOUND2];
+// What each sound-alike pair differs by, so a wrong pick can be explained as "you heard X, the clip had Y"
+const GJ_FEAT=(()=>{const f={},add=(ps,a,b)=>ps.forEach(([x,y])=>{f[x+y]=[a,b];f[y+x]=[b,a]});
+  add([['ક','ખ'],['ચ','છ'],['પ','ફ'],['ત','થ'],['ટ','ઠ']],'no puff of air','a puff of air');
+  add([['ગ','ઘ'],['જ','ઝ'],['બ','ભ'],['દ','ધ'],['ડ','ઢ']],'plain, no breath','breathy');
+  add(GJ_SOUND2,'tongue curled back','tongue against the teeth');return f})();
+// why[x] for every wrong letter x: what the pick sounds like next to what the clip actually was
+function gjHeardWhy(l,xs){const L=c=>L_ALL.find(y=>y[0]===c),w={};
+  for(const x of xs){if(x===l[0])continue;const o=L(x);if(!o)continue;const ft=GJ_FEAT[x+l[0]];
+    w[x]=ft?`You picked ${gu(o[0])} ${rm(o[1])}: ${ft[0]}. But the clip was ${gu(l[0])} ${rm(l[1])}: ${ft[1]}.`
+      :`You picked ${gu(o[0])} ${rm(o[1])} (${o[2]}), but the clip was ${gu(l[0])} ${rm(l[1])} (${l[2]}).`}return w}
 function GJ_LOOKQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0];return mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],[o[1],...gjNear(l,L_ALL).map(x=>x[1]).filter(x=>x!==o[1])].slice(0,3),[`${gu(l[0])} = ${lSay(l)}. Its look-alike ${gu(o[0])} is ${rm(o[1])}. ${say(l[0])}`])}
-function GJ_SOUNDQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0];return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],[o[0],...shuf(L_ALL.filter(x=>x!==l&&x!==o)).slice(0,2).map(x=>x[0])],[`You heard ${gu(l[0])} ${rm(l[1])}: ${l[2]}. The other one, ${gu(o[0])} ${rm(o[1])}, is ${o[2]}.`])}
+function GJ_SOUNDQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0],xs=[o[0],...shuf(L_ALL.filter(x=>x!==l&&x!==o)).slice(0,2).map(x=>x[0])];
+  return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],xs,[`The clip was ${gu(l[0])} ${rm(l[1])}: ${l[2]}. Its sound-alike ${gu(o[0])} ${rm(o[1])} is ${o[2]}.`],{why:gjHeardWhy(l,xs)})}
 
 // ---------- topics ----------
 const T=[
@@ -462,7 +473,9 @@ const T=[
   g:gjBank([['How is ળ pronounced?','An L with the tongue curled back',['Exactly like an English l','Like a d','Like an English r'],'ળ = ḷ: say l with the tip of the tongue curled back.'],['The final a of words like ઘર, કામ and વાત is…','Not pronounced',['Pronounced fully','Pronounced as o','Pronounced as e'],'ghar, kām, vāt.'],['In fast Kathiawadi speech, છે often sounds like…','se',['chhe, with a strong h','hey','the'],'Saurashtra / Kathiawad speakers often turn છ into s.'],['ઍ and ઑ (as in બૅન્ક, ઑફિસ) are…','Open vowels, like English "bat" and "off"',['The same as એ and ઓ','Long ā and ū','Nasal vowels'],'They mostly appear in English loanwords.'],['What is the difference between ત and ટ?','ત touches the teeth; ટ curls the tongue back',['They are the same sound','ટ has a puff of air','ત is silent at the end of words'],'Two different t sounds: dental ત, retroflex ટ.'],['The ં at the end of હું, છું, ગુજરાતીમાં makes the vowel…','Nasal (hũ, chhũ, mā̃)',['Long','Silent','End in a clear m'],'A final dot makes the vowel nasal, like French "bon".'],['In everyday speech, the હ in બહેન (sister)…','Often weakens, so the word can sound like "ben"',['Becomes a strong kh','Turns into s','Doubles'],'A middle હ often blends into the vowel.'],['How do છ and ચ differ?','છ has a puff of air; ચ doesn\'t',['They are the same sound','ચ has a puff of air','છ is pronounced s'],'chha vs cha.']])},
  {n:'Hear the difference',t:`Press ▶ Play (or Slow) and pick the word you heard. Pairs like ${gu('દાળ / ડાળ')}, ${gu('ગાલ / ગાળ')} and ${gu('બારી / ભારી')} differ in a single sound.`,
   g:()=>{const p=pick(GJ_MP),a=Math.random()<.5,w=a?p[0]:p[2];const others=shuf(GJ_MP.filter(x=>x!==p)).slice(0,1).flatMap(x=>[x[0],x[2]]);
-   return mcq(sayQ(w,'Which word did you hear?'),w,[a?p[2]:p[0],...others].slice(0,3),[`You heard ${gu(w)} (${rm(gjRom(w))}, ${a?p[1]:p[3]}). The other one is ${gu(a?p[2]:p[0])} (${rm(gjRom(a?p[2]:p[0]))}, ${a?p[3]:p[1]}).`])}}]},
+   const xs=[a?p[2]:p[0],...others].slice(0,3),mean=x=>{const q=GJ_MP.find(y=>y[0]===x||y[2]===x);return q[0]===x?q[1]:q[3]};
+   return mcq(sayQ(w,'Which word did you hear?'),w,xs,[`The clip was ${gu(w)} (${rm(gjRom(w))}, ${a?p[1]:p[3]}). The other one is ${gu(a?p[2]:p[0])} (${rm(gjRom(a?p[2]:p[0]))}, ${a?p[3]:p[1]}).`],
+    {why:Object.fromEntries(xs.map(x=>[x,`You picked ${gu(x)} (${rm(gjRom(x))}, ${mean(x)}), but the clip was ${gu(w)} (${rm(gjRom(w))}, ${a?p[1]:p[3]}).`]))})}}]},
 {id:'l2',s:'L',n:'L2 Slow audio',pre:['l1','c1'],enc:{l1:.5,c1:.4},chk:'You follow a 3-minute slow clip and answer 5 questions about it.',kp:[
  {n:'Short sentences',t:`Press ▶ Play. Listen twice before you look at the options. Use Slow only if you're stuck.`,
   ...(()=>{const gi=s=>{return mcq(sayQ(s[0],'What was said?'),s[1],s[2],[`${gu(s[0])} = ${s[1]}`])};return {items:GJ_L2,cover:1,gi,g:()=>gi(pick(GJ_L2))}})()}]},
