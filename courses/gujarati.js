@@ -549,7 +549,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gsay [data-sp]'
 // a listening question plays its clip once, as soon as it appears; ▶ Play / Slow replay it
 const GJ_AUTO=new WeakSet();
 function gjAuto(){if(typeof cur==='undefined'||!cur||cur.ph==='teach')return;const q=cur.q||(cur.qs&&cur.qs[cur.i])||(cur.items&&cur.items[cur.i]&&cur.items[cur.i].q);if(!q||typeof q!=='object'||GJ_AUTO.has(q))return;
-  const box=document.querySelector('#run .stp.now .q .gsay')||[...document.querySelectorAll('#run .q .gsay')].pop();if(!box)return;GJ_AUTO.add(q);const b=box.querySelector('[data-sp="1"]');if(b)b.classList.add('on');gjPlay(box,1)}
+  // only the current question counts: lessons and reviews keep earlier questions on the page, so never fall back to their players
+  const now=document.querySelector('#run .stp.now');const qel=now?now.querySelector('.q'):[...document.querySelectorAll('#run .q')].find(e=>!e.closest('.ex,.stp.past'));if(!qel)return;
+  GJ_AUTO.add(q);const box=qel.querySelector('.gsay');if(!box)return;const b=box.querySelector('[data-sp="1"]');if(b)b.classList.add('on');gjPlay(box,1)}
 (()=>{const r=document.getElementById('run');if(!r)return;let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(gjAuto,60)}).observe(r,{childList:true,subtree:true})})();
 // P plays the current question's clip (when you're not typing)
 document.addEventListener('keydown',e=>{if(e.key!=='p'&&e.key!=='P')return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t.tagName==='INPUT'||t.tagName==='TEXTAREA')return;const b=document.querySelector('#run .stp.now .gsay [data-sp="1"], #run .card .gsay [data-sp="1"]');if(b){e.preventDefault();b.click()}});
