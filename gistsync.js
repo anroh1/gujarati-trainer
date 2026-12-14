@@ -43,7 +43,13 @@ setInterval(()=>{if(document.visibilityState==='visible')resync('timer')},5*60*1
 // ---- UI: a "Sync settings" button in the footer, and a small dialog ----
 function footer(){const f=document.querySelector('footer.conly');if(!f||f.querySelector('#gjsync'))return;
   f.insertAdjacentHTML('beforeend',` <button type="button" class="btn ghost" id="gjsync" style="margin-left:8px;min-height:32px;padding:4px 10px">Sync settings</button>`);
-  f.querySelector('#gjsync').onclick=openDlg}
+  f.querySelector('#gjsync').onclick=openDlg;
+  if(typeof APP_VER!=='undefined')f.insertAdjacentHTML('beforeend',` <span class="note" id="gjver" style="margin-left:8px">App version ${APP_VER}</span>`)}
+// a new version has downloaded and taken over: say so, with a button to load it
+window.gjUpdateReady=function(){if(document.getElementById('gjupd'))return;
+  document.body.insertAdjacentHTML('beforeend',`<div id="gjupd" role="status" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;background:#1f3a2a;border:1px solid #4caf7a;color:#e9e9ec;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:92vw">
+  <span>A new version of the app is ready.</span><button type="button" class="btn go" id="gjupdgo" style="min-height:32px;padding:4px 12px">Reload</button><button type="button" class="btn ghost" id="gjupdx" style="min-height:32px;padding:4px 10px">Later</button></div>`);
+  document.getElementById('gjupdgo').onclick=()=>location.reload();document.getElementById('gjupdx').onclick=()=>document.getElementById('gjupd').remove()};
 function openDlg(){let d=document.getElementById('gjdlg');if(d)d.remove();const c=cfg();
   document.body.insertAdjacentHTML('beforeend',`<dialog id="gjdlg" style="max-width:520px;width:92vw;border:1px solid var(--line);border-radius:10px;background:var(--bg,#15171c);color:inherit;padding:18px">
   <h3 style="margin-top:0">Sync between your devices</h3>
