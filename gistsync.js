@@ -62,6 +62,10 @@ function openDlg(){let d=document.getElementById('gjdlg');if(d)d.remove();const 
     catch(e){setCfg(old);msg(e.code==='bad token'?'GitHub rejected that token. Check you copied all of it.':e.code==='no gist access'?'That token can\'t use Gists: give it "Gists: Read and write".':'Couldn\'t reach GitHub. Are you online?')}};
   const now=d.querySelector('#gjnow');if(now)now.onclick=async()=>{msg('Syncing…');await resync('manual');msg(document.getElementById('sync').textContent)};
   const offb=d.querySelector('#gjoff');if(offb)offb.onclick=()=>{localStorage.removeItem(CFG_KEY);db_set(null);msg('Sync is off on this device. Your progress here is kept.');syncMsg('Sync is off: progress is saved on this device only.')}}
+// the engine's banner for the offline app: point at sync instead of copy/paste
+document.addEventListener('DOMContentLoaded',()=>{if(typeof syncWarn==='function'){const orig=syncWarn;syncWarn=function(){if(syncState!=='local')return orig();
+  return on()?`<div class="fb ok" role="status"><h4>Sync is on</h4><p style="margin:.3em 0">This device couldn't reach GitHub just now. Your progress is saved here and will sync automatically when you're back online.</p></div>`
+   :`<div class="fb ok" role="status"><h4>Sync is off on this device</h4><p style="margin:.3em 0">Progress is saved here and works with no internet. To keep your phone and laptop in step, turn on sync (once per device).</p><button type="button" class="btn go" onclick="gjSync.openDlg()">Sync settings</button></div>`};if(typeof renderNext==='function'&&!cur)renderNext()}});
 document.addEventListener('DOMContentLoaded',()=>{footer();setTimeout(()=>{if(!on())syncMsg('Sync is off: progress is saved on this device only. Tap "Sync settings" to sync with your other devices.')},1500)});
 window.gjSync={resync,cfg,openDlg};
 })();
