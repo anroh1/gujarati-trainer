@@ -188,17 +188,19 @@ const asQ=(o,pre='')=>mcq(pre+o.q,o.c,shuf([...new Set(o.w)].filter(x=>x!==o.c))
 
 // ---------- letter questions (used by R1, W1 and the drills) ----------
 const gjNear=(l,pool)=>{const near=CONF[l[0]]?pool.filter(x=>x[0]===CONF[l[0]]):[];return [...near,...shuf(pool.filter(x=>x!==l))].filter((x,i,a)=>a.indexOf(x)===i&&x[1]!==l[1]).slice(0,3)};
+// letters with no trustworthy lone-letter clip (no voice says a lone ળ right): never played on their own, asked by sight instead
+const GJ_NOAUD=new Set(['ળ']),sayL=c=>GJ_NOAUD.has(c)?'':say(c);
 function gjLetterQ(l,dir,pool=L_ALL){const w=gjNear(l,pool);
-  return dir?mcq(`Which letter says ${rm(l[1])} (${l[2]})?`,l[0],w.map(x=>x[0]),[`${rm(l[1])} = ${gu(l[0])}: ${l[2]}.${CONF[l[0]]?` Don't mix it up with ${gu(CONF[l[0]])}.`:''} ${say(l[0])}`])
-   :mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],w.map(x=>x[1]),[`${gu(l[0])} = ${lSay(l)}. ${say(l[0])}`])}
-function gjSoundQ(l){const w=gjNear(l,L_ALL).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
+  return dir?mcq(`Which letter says ${rm(l[1])} (${l[2]})?`,l[0],w.map(x=>x[0]),[`${rm(l[1])} = ${gu(l[0])}: ${l[2]}.${CONF[l[0]]?` Don't mix it up with ${gu(CONF[l[0]])}.`:''} ${sayL(l[0])}`])
+   :mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],w.map(x=>x[1]),[`${gu(l[0])} = ${lSay(l)}. ${sayL(l[0])}`])}
+function gjSoundQ(l){if(GJ_NOAUD.has(l[0]))return gjLetterQ(l,true);const w=gjNear(l,L_ALL).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
 const gjWordRomQ=(w,pool)=>gjQ(`How do you say ${gu(w)}?`,gjRom(w),[...gjMut(w).map(gjRom),...shuf(pool).slice(0,3).map(gjRom)],[`${gu(w)} = ${rm(gjRom(w))}.`]);
 
 // ---------- coverage parts: each item must be answered right `cover` times before the part ends ----------
 // gi(item,n): n = right answers so far for that item, so the 1st and 2nd tests can go different ways.
 const ckp=(n,t,items,gi,cover=2)=>({n,t,items,gi,cover,g:()=>gi(pick(items),R(0,cover))});
 const LS=s=>s.split(' ').map(x=>{const l=L_ALL.find(y=>y[0]===x);if(!l)throw Error('no letter '+x);return l});
-function gjLetterItem(l,n,pool){if(n%2===0)return gjLetterQ(l,false,pool);if(Math.random()<.5)return gjLetterQ(l,true,pool);
+function gjLetterItem(l,n,pool){if(n%2===0)return gjLetterQ(l,false,pool);if(Math.random()<.5||GJ_NOAUD.has(l[0]))return gjLetterQ(l,true,pool);
   const w=gjNear(l,pool).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
 const lettersKP=(n,t,ls,pool,cover=2)=>ckp(n,t,ls,(l,k)=>gjLetterItem(l,k,pool),cover);
 // vowel signs: n even = read the syllable, n odd = find the written syllable
@@ -239,8 +241,8 @@ function gjHeardWhy(l,xs){const L=c=>L_ALL.find(y=>y[0]===c),w={};
   for(const x of xs){if(x===l[0])continue;const o=L(x);if(!o)continue;const ft=GJ_FEAT[x+l[0]];
     w[x]=ft?`You picked ${gu(o[0])} ${rm(o[1])}: ${ft[0]}. But the clip was ${gu(l[0])} ${rm(l[1])}: ${ft[1]}.`
       :`You picked ${gu(o[0])} ${rm(o[1])} (${o[2]}), but the clip was ${gu(l[0])} ${rm(l[1])} (${l[2]}).`}return w}
-function GJ_LOOKQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0];return mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],[o[1],...gjNear(l,L_ALL).map(x=>x[1]).filter(x=>x!==o[1])].slice(0,3),[`${gu(l[0])} = ${lSay(l)}. Its look-alike ${gu(o[0])} is ${rm(o[1])}. ${say(l[0])}`])}
-function GJ_SOUNDQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0],xs=[o[0],...shuf(L_ALL.filter(x=>x!==l&&x!==o)).slice(0,2).map(x=>x[0])];
+function GJ_LOOKQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0];return mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],[o[1],...gjNear(l,L_ALL).map(x=>x[1]).filter(x=>x!==o[1])].slice(0,3),[`${gu(l[0])} = ${lSay(l)}. Its look-alike ${gu(o[0])} is ${rm(o[1])}. ${sayL(l[0])}`])}
+function GJ_SOUNDQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0];if(GJ_NOAUD.has(l[0]))return mcq(`Which letter says ${rm(l[1])} (${l[2]})?`,l[0],[o[0],...gjNear(l,L_ALL).map(x=>x[0]).filter(x=>x!==o[0])].slice(0,3),[`${rm(l[1])} = ${gu(l[0])}: ${l[2]}. Its sound-alike ${gu(o[0])} ${rm(o[1])} is ${o[2]}.`]);const xs=[o[0],...shuf(L_ALL.filter(x=>x!==l&&x!==o)).slice(0,2).map(x=>x[0])];
   return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],xs,[`The clip was ${gu(l[0])} ${rm(l[1])}: ${l[2]}. Its sound-alike ${gu(o[0])} ${rm(o[1])} is ${o[2]}.`],{why:gjHeardWhy(l,xs)})}
 
 // ---------- topics ----------
