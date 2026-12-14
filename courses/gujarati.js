@@ -575,7 +575,7 @@ const DRILLS=[
  {name:'Gujarati digits',icon:'૧',desc:'Endless: read numbers written in Gujarati digits (૦–૯).',g:()=>gjDigitQ()},
  {name:'Mixed test',icon:'✓',n:20,desc:'20 questions mixing everything above (seeing, hearing, meaning and typing), then your score and the misses.',g:(i,st)=>pick(GJ_MIX)(st)}];
 //</core>
-document.head.insertAdjacentHTML('beforeend',`<style>.gu{font-size:1.28em;line-height:1.55}.opt .gu,.opt{font-feature-settings:normal}.gh{font-size:1.08em}.gsay{display:inline-flex;gap:6px;margin:6px 0;flex-wrap:wrap}.gsay .btn{min-height:40px;padding:6px 14px}.gsay .btn.on{outline:2px solid var(--hi)}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>.rom{padding-right:.14em}.gu{font-size:1.28em;line-height:1.55}.opt .gu,.opt{font-feature-settings:normal}.gh{font-size:1.08em}.gsay{display:inline-flex;gap:6px;margin:6px 0;flex-wrap:wrap}.gsay .btn{min-height:40px;padding:6px 14px}.gsay .btn.on{outline:2px solid var(--hi)}</style>`);
 // the options and answers are plain Gujarati strings: give them the Gujarati font size too
 (()=>{const mo=new MutationObserver(()=>{document.querySelectorAll('#run .opt:not([data-g]),#run .m:not([data-g])').forEach(e=>{e.dataset.g=1;if(/[ऀ-ॿ઀-૿]/.test(e.textContent)){e.style.fontSize='1.15em'}})});const r=document.getElementById('run');if(r)mo.observe(r,{childList:true,subtree:true})})();
 // audio: ▶ Play / Slow buttons; dialogues play line by line
