@@ -540,15 +540,7 @@ const T=[
 // divided into the fewest lessons of ≤ GJ_CAP, as evenly as possible. The first lesson keeps the topic's id (so progress
 // stays with it); later ones get id_2, id_3… Anything that built on the topic now builds on its last lesson.
 const GJ_CAP=20,GJ_SPLIT_AT=1797272415000,TSPLIT={r1f:['r1g','r1h','r1i']},TSPLIT_AT={r1f:1797272069000};
-(()=>{const cost=k=>{const it=k.items||(k.g&&k.g.items);return it?it.length*(k.cover??(k.g&&k.g.cover)??2):2},last={};
- for(let i=0;i<T.length;i++){const t=T[i],c=t.kp.map(cost);if(c.reduce((a,b)=>a+b,0)<=GJ_CAP)continue;
-  let best=null;for(let n=2;n<=c.length&&!best;n++){const go=(j,left,cur)=>{if(left===1){const r=[...cur,c.length];const sz=r.map((e,x)=>c.slice(x?r[x-1]:0,e).reduce((a,b)=>a+b,0));
-     if(Math.max(...sz)<=GJ_CAP&&(!best||Math.max(...sz)<best.m))best={r,m:Math.max(...sz)};return}for(let e=j+1;e<=c.length-left+1;e++)go(e,left-1,[...cur,e])};go(0,n,[])}
-  const parts=best.r.map((e,x)=>t.kp.slice(x?best.r[x-1]:0,e)),ids=parts.map((_,x)=>x?t.id+'_'+(x+1):t.id);
-  const L=parts.map((kp,x)=>({...t,id:ids[x],n:t.n+' · '+kp[0].n,kp,pre:x?[ids[x-1]]:t.pre,enc:x?{[ids[x-1]]:.5}:t.enc,chk:x===parts.length-1?t.chk:undefined,kp0:x?undefined:t.kp0||t.kp.length}));
-  T.splice(i,1,...L);i+=L.length-1;last[t.id]=ids[ids.length-1];TSPLIT[t.id]=ids.slice(1);TSPLIT_AT[t.id]=GJ_SPLIT_AT}
- const m=id=>last[id]||id;for(const t of T){t.pre=t.pre.map(m);const e={};for(const[k,v]of Object.entries(t.enc||{}))e[m(k)]=Math.max(e[m(k)]||0,v);t.enc=e}
- globalThis.GJ_PARTS=id=>[id,...(TSPLIT[id]||[])]})();
+globalThis.GJ_PARTS=capSplit(T,GJ_CAP,GJ_SPLIT_AT,TSPLIT,TSPLIT_AT);
 const STR={C:'Core grammar',R:'Reading',W:'Writing',L:'Listening',S:'Speaking'};
 
 // ---------- practice drills (Learn → Optional → Practice hub; nothing recorded) ----------
