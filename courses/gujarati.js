@@ -202,7 +202,7 @@ const ckp=(n,t,items,gi,cover=2)=>({n,t,items,gi,cover,g:()=>gi(pick(items),R(0,
 const LS=s=>s.split(' ').map(x=>{const l=L_ALL.find(y=>y[0]===x);if(!l)throw Error('no letter '+x);return l});
 function gjLetterItem(l,n,pool){if(n%2===0)return gjLetterQ(l,false,pool);if(Math.random()<.5||GJ_NOAUD.has(l[0]))return gjLetterQ(l,true,pool);
   const w=gjNear(l,pool).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
-const lettersKP=(n,t,ls,pool,cover=2)=>ckp(n,t,ls,(l,k)=>gjLetterItem(l,k,pool),cover);
+const lettersKP=(n,t,ls,pool,cover=2)=>({...ckp(n,t,ls,(l,k)=>gjLetterItem(l,k,pool),cover),mix:cover===1});
 // vowel signs: n even = read the syllable, n odd = find the written syllable
 function gjMatraItem(m,n,set){const c=pick(CONS),s=c[0]+m[0],oth=set.filter(x=>x!==m);
   return n%2===0?gjQ(`What sound is ${gu(`<span style="font-size:1.6em">${s}</span>`)}?`,gjRom(s),oth.map(x=>gjRom(c[0]+x[0])),[`${gu(c[0])} + ${gu(m[0])} = ${rm(gjRom(s))}.`])
@@ -540,6 +540,8 @@ const T=[
 // divided into the fewest lessons of ≤ GJ_CAP, as evenly as possible. The first lesson keeps the topic's id (so progress
 // stays with it); later ones get id_2, id_3… Anything that built on the topic now builds on its last lesson.
 const GJ_CAP=20,GJ_SPLIT_AT=1797272415000,TSPLIT={r1f:['r1g','r1h','r1i']},TSPLIT_AT={r1f:1797272069000};
+// v2.7: the letter lessons' "mixed" parts became lessons of their own; whoever had finished the lesson that held one keeps it
+const TCARRY=[['r1_2','r1_3',1797352270104],['r1b_2','r1b_3',1797352270104],['r1c_2','r1c_3',1797352270104]];
 globalThis.GJ_PARTS=capSplit(T,GJ_CAP,GJ_SPLIT_AT,TSPLIT,TSPLIT_AT);
 const STR={C:'Core grammar',R:'Reading',W:'Writing',L:'Listening',S:'Speaking'};
 
