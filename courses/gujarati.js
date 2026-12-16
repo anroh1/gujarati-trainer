@@ -540,6 +540,13 @@ const T=[
 // divided into the fewest lessons of ≤ GJ_CAP, as evenly as possible. The first lesson keeps the topic's id (so progress
 // stays with it); later ones get id_2, id_3… Anything that built on the topic now builds on its last lesson.
 const GJ_CAP=20,GJ_SPLIT_AT=1797272415000,TSPLIT={r1f:['r1g','r1h','r1i']},TSPLIT_AT={r1f:1797272069000};
+// v2.8 (user's rule): a lesson only opens once you can read every letter it shows. Measured by generating each lesson's
+// questions and mapping every Gujarati character to the script lesson that teaches it (letters R1–R1e, vowel signs R2,
+// the nasal dot R2b, joined letters R2c); only the extra prerequisites are listed. Re-measure (scratch need_gu.js) after
+// adding words with new letters. T is then re-sorted so every lesson comes after its prerequisites.
+const GJ_SCRIPT={c1p:['r2b'],...Object.fromEntries('c1 c2 c3 c3b c3c c4 c4b c5 c6 c7 l1 l2 l3 l4 l5 s1 s2 s3 s4 s5 s6'.split(' ').map(id=>[id,['r2b','r2c']]))};
+for(const t of T)if(GJ_SCRIPT[t.id])t.pre=[...new Set([...t.pre,...GJ_SCRIPT[t.id]])];
+{const done=new Set(),out=[],left=[...T];while(left.length){const i=left.findIndex(t=>t.pre.every(p=>done.has(p)));if(i<0)throw Error('prerequisite cycle');const [t]=left.splice(i,1);out.push(t);done.add(t.id)}T.splice(0,T.length,...out)}
 // v2.7: the letter lessons' "mixed" parts became lessons of their own; whoever had finished the lesson that held one keeps it
 const TCARRY=[['r1_2','r1_3',1797352270104],['r1b_2','r1b_3',1797352270104],['r1c_2','r1c_3',1797352270104]];
 globalThis.GJ_PARTS=capSplit(T,GJ_CAP,GJ_SPLIT_AT,TSPLIT,TSPLIT_AT);
