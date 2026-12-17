@@ -1,11 +1,87 @@
 // Gujarati: built by build.py from /Users/Documents/Code/CC/gujarati-trainer/content.html. Edit that file, not this one.
-const MOD={"talk": false, "title": "Gujarati Trainer", "header": "Gujarati · skill trainer", "ctitle": "GUJARATI", "course": "Gujarati: 49 skills in 5 strands, taught as 78 lessons of at most 20 questions", "key": "gujarati-ma-v1", "exam": null, "pace": "Self-paced · no deadline", "mock": {"n": 20, "min": 25, "name": "Checkpoint test", "desc": "20 questions across all 49 skills, 25 minutes.", "hide": true}, "noDiag": true, "ivl": 1, "pqName": "Quiz so far", "phubDesc": "Free practice: letters, sounds, typing, words and digits. Endless drills plus 20-question tests.", "daysHead": ["Milestone", "What you can do", "Progress"], "id": "gujarati", "code": "Gujarati", "name": "English → Gujarati, all four skills", "what": "Goal", "doc": "progress/gujarati", "planTop": "\u003ch2>Gujarati\u003c/h2>\n\u003cp>The app follows your learning plan: \u003cb>49 skills in five strands\u003c/b>. Core grammar comes first, and Reading, Writing, Listening and Speaking build on it. A skill opens once everything it needs is mastered. Everything is taught between English and Gujarati, with a simple romanisation (ka, kha, chha…) wherever a sound needs spelling out.\u003c/p>\n\u003cp>\u003cb>Two kinds of mastery.\u003c/b> In the app, a skill counts as mastered when you pass its lesson. Most skills also have a \u003cb>real-world check\u003c/b> from your plan, such as reading 10 headlines without a dictionary or holding a 15-minute call. Those show on each skill's lesson preview and Skill map panel, and again when you pass the lesson. The app can't mark them, so do them when you feel ready and redo them every few weeks.\u003c/p>\n\u003cp>\u003cb>Romanisation.\u003c/b> Long vowels have a bar (ā, ī, ū). A dot under ṭ, ḍ, ṇ, ḷ means the tongue curls back. An \u003ci>h\u003c/i> after a consonant (kh, gh, chh, th) is a puff of air or breath, not an English \"th\". A tilde (ũ, ā̃) is a nasal vowel. The short \u003ci>a\u003c/i> at the end of most words is silent: ઘર is \u003ci>ghar\u003c/i>.\u003c/p>\n\u003cp>\u003cb>Audio.\u003c/b> Listening, sound and dictation questions have a ▶ Play button (and a Slow button). The clips are synthetic neural voices, clear but not native. Your real listening input still comes from family, YouTube and films.\u003c/p>\n\u003cp>\u003cb>Typing.\u003c/b> Writing questions from W2 onward ask you to type in Gujarati. On the Mac, add \u003ci>System Settings → Keyboard → Text Input → Edit → + → Gujarati – QWERTY\u003c/i>. On the phone, add Gujarati to Gboard. Spaces and punctuation don't count when answers are marked.\u003c/p>\n\u003cp>\u003cb>Answer aloud.\u003c/b> Most Core and Speaking questions are multiple choice. Say your answer out loud \u003ci>before\u003c/i> you look at the options. Choosing from a list is recognition; saying it first is production, and production is the skill you need.\u003c/p>", "planBottom": "\u003ch3>Where this comes from, and what was settled\u003c/h3>\n\u003cp class=\"note\">The skills, prerequisites and mastery checks come from your learning plan (11 Dec 2026). The grammar was checked against the University of Pennsylvania's \u003ci>Pedagogic Grammar of Gujarati\u003c/i> and Wikipedia's \u003ci>Gujarati grammar\u003c/i>. Where those sources were silent, the app teaches standard modern Gujarati and doesn't test the debatable cases:\u003c/p>\n\u003cul class=\"note\">\n\u003cli>\u003cb>અમે / આપણે / તમે\u003c/b> don't change in the past tense with an object (અમે ખાધું, તમે શું કર્યું?). Only હું → મેં, તું → તેં, તે → તેણે and તેઓ → તેમણે (or તેઓએ) change.\u003c/li>\n\u003cli>\u003cb>નથી\u003c/b> (\"is not\") is the same for every person (હું નથી, તમે નથી). The app marks \"નથી છું\" wrong.\u003c/li>\n\u003cli>The simple present \u003cb>કરું છું\u003c/b> covers both \"I do\" and \"I am doing\". \u003cb>કરી રહ્યો છું\u003c/b> is the explicit \"am doing\" and is common in modern speech.\u003c/li>\n\u003cli>For the \u003cb>future with તું\u003c/b> you'll hear both તું કરશે and તું કરીશ, so the app doesn't test that form.\u003c/li>\n\u003cli>Groups that are female or mixed usually take the \u003cb>-ાં\u003c/b> plural (તેઓ ગયાં); all-male groups take -ા. The app tests -ા only.\u003c/li>\n\u003c/ul>\n\u003cp class=\"note\">This is a generated trainer, not a hand-checked textbook. If an answer looks wrong to you or to a family member, press \u003cb>Flag\u003c/b> on that question and Claude will check it and fix it.\u003c/p>"};
+const MOD={"lang": true, "talk": false, "title": "Gujarati Trainer", "header": "Gujarati · skill trainer", "ctitle": "GUJARATI", "course": "Gujarati: 49 skills in 5 strands, taught as 78 lessons of at most 20 questions", "key": "gujarati-ma-v1", "exam": null, "pace": "Self-paced · no deadline", "mock": {"n": 20, "min": 25, "name": "Checkpoint test", "desc": "20 questions across all 49 skills, 25 minutes.", "hide": true}, "noDiag": true, "ivl": 1, "pqName": "Quiz so far", "phubDesc": "Free practice: letters, sounds, typing, words and digits. Endless drills plus 20-question tests.", "daysHead": ["Milestone", "What you can do", "Progress"], "id": "gujarati", "code": "Gujarati", "name": "English → Gujarati, all four skills", "what": "Goal", "doc": "progress/gujarati", "planTop": "\u003ch2>Gujarati\u003c/h2>\n\u003cp>The app follows your learning plan: \u003cb>49 skills in five strands\u003c/b>. Core grammar comes first, and Reading, Writing, Listening and Speaking build on it. A skill opens once everything it needs is mastered. Everything is taught between English and Gujarati, with a simple romanisation (ka, kha, chha…) wherever a sound needs spelling out.\u003c/p>\n\u003cp>\u003cb>Two kinds of mastery.\u003c/b> In the app, a skill counts as mastered when you pass its lesson. Most skills also have a \u003cb>real-world check\u003c/b> from your plan, such as reading 10 headlines without a dictionary or holding a 15-minute call. Those show on each skill's lesson preview and Skill map panel, and again when you pass the lesson. The app can't mark them, so do them when you feel ready and redo them every few weeks.\u003c/p>\n\u003cp>\u003cb>Romanisation.\u003c/b> Long vowels have a bar (ā, ī, ū). A dot under ṭ, ḍ, ṇ, ḷ means the tongue curls back. An \u003ci>h\u003c/i> after a consonant (kh, gh, chh, th) is a puff of air or breath, not an English \"th\". A tilde (ũ, ā̃) is a nasal vowel. The short \u003ci>a\u003c/i> at the end of most words is silent: ઘર is \u003ci>ghar\u003c/i>.\u003c/p>\n\u003cp>\u003cb>Audio.\u003c/b> Listening, sound and dictation questions have a ▶ Play button (and a Slow button). The clips are synthetic neural voices, clear but not native. Your real listening input still comes from family, YouTube and films.\u003c/p>\n\u003cp>\u003cb>Typing.\u003c/b> Writing questions from W2 onward ask you to type in Gujarati. On the Mac, add \u003ci>System Settings → Keyboard → Text Input → Edit → + → Gujarati – QWERTY\u003c/i>. On the phone, add Gujarati to Gboard. Spaces and punctuation don't count when answers are marked.\u003c/p>\n\u003cp>\u003cb>Answer aloud.\u003c/b> Most Core and Speaking questions are multiple choice. Say your answer out loud \u003ci>before\u003c/i> you look at the options. Choosing from a list is recognition; saying it first is production, and production is the skill you need.\u003c/p>", "planBottom": "\u003ch3>Where this comes from, and what was settled\u003c/h3>\n\u003cp class=\"note\">The skills, prerequisites and mastery checks come from your learning plan (11 Dec 2026). The grammar was checked against the University of Pennsylvania's \u003ci>Pedagogic Grammar of Gujarati\u003c/i> and Wikipedia's \u003ci>Gujarati grammar\u003c/i>. Where those sources were silent, the app teaches standard modern Gujarati and doesn't test the debatable cases:\u003c/p>\n\u003cul class=\"note\">\n\u003cli>\u003cb>અમે / આપણે / તમે\u003c/b> don't change in the past tense with an object (અમે ખાધું, તમે શું કર્યું?). Only હું → મેં, તું → તેં, તે → તેણે and તેઓ → તેમણે (or તેઓએ) change.\u003c/li>\n\u003cli>\u003cb>નથી\u003c/b> (\"is not\") is the same for every person (હું નથી, તમે નથી). The app marks \"નથી છું\" wrong.\u003c/li>\n\u003cli>The simple present \u003cb>કરું છું\u003c/b> covers both \"I do\" and \"I am doing\". \u003cb>કરી રહ્યો છું\u003c/b> is the explicit \"am doing\" and is common in modern speech.\u003c/li>\n\u003cli>For the \u003cb>future with તું\u003c/b> you'll hear both તું કરશે and તું કરીશ, so the app doesn't test that form.\u003c/li>\n\u003cli>Groups that are female or mixed usually take the \u003cb>-ાં\u003c/b> plural (તેઓ ગયાં); all-male groups take -ા. The app tests -ા only.\u003c/li>\n\u003c/ul>\n\u003cp class=\"note\">This is a generated trainer, not a hand-checked textbook. If an answer looks wrong to you or to a family member, press \u003cb>Flag\u003c/b> on that question and Claude will check it and fix it.\u003c/p>"};
 //<core>
+// lang.js: shared layer for script-based language courses (Gujarati, Hindi, …). build.py puts it at the top of the core of
+// any course whose meta has "lang": true, so the engine, ELEC and AQA courses never load it.
+// Nothing here runs at load: the functions read the course's own data when called. A language course defines:
+//   L_ALL, L_VOW (letters as [letter, romanisation, how to say]), CONS (consonants for syllables), MATRA (vowel signs, [[sign],…]),
+//   CONF ({letter: look-alike}), say(text) → play buttons, rm(s) → romanisation html,
+//   LG = {name:'Gujarati', sc:s=>html in the script's font, rom1:syllable→romanisation, rom:word→romanisation, mut:word→[near misspellings],
+//         digit0:code point of the digit 0, noAud:Set of letters never played alone,
+//         typeLetters, typeWords, meanWords, hearWords, hearTypeWords ([word, English] lists; hearTypeWords defaults to typeWords), dictWords (extra words with audio)}
+// Names are prefixed lg/LG so they never clash with the engine or a course.
+const lgBig=(s,e=1.8)=>LG.sc(`<span style="font-size:${e}em">${s}</span>`);
+const lSay=l=>`${rm(l[1])}: ${l[2]}`;
+const sayQ=(lines,q)=>`${say(lines)}<div style="margin-top:6px">${q}</div>`;
+const sayL=c=>LG.noAud&&LG.noAud.has(c)?'':say(c);
+const LS=s=>s.split(' ').map(x=>{const l=L_ALL.find(y=>y[0]===x);if(!l)throw Error('no letter '+x);return l});
+// coverage parts: each item must be answered right `cover` times before the part ends; gi(item,n), n = right answers so far
+const ckp=(n,t,items,gi,cover=2)=>({n,t,items,gi,cover,g:()=>gi(pick(items),R(0,cover))});
+// multiple choice from a candidate list: 3 distinct wrong options
+function lgQ(q,c,cands,steps,o){const w=shuf([...new Set(cands)].filter(x=>x&&x!==c)).slice(0,3);if(!w.length)throw Error('no distractors for '+c);return mcq(q,c,w,steps,o)}
+// the 3 nearest wrong letters: its look-alike first, then random ones with a different sound
+const lgNear=(l,pool)=>{const near=CONF[l[0]]?pool.filter(x=>x[0]===CONF[l[0]]):[];return [...near,...shuf(pool.filter(x=>x!==l))].filter((x,i,a)=>a.indexOf(x)===i&&x[1]!==l[1]).slice(0,3)};
+// what each sound-alike pair differs by (by romanisation, so it holds for every Indic script), to explain a wrong pick by ear
+const LG_FEAT=(()=>{const f={},add=(ps,a,b)=>ps.forEach(([x,y])=>{f[x+'|'+y]=[a,b];f[y+'|'+x]=[b,a]});
+  add([['ka','kha'],['cha','chha'],['pa','pha'],['ta','tha'],['ṭa','ṭha']],'no puff of air','a puff of air');
+  add([['ga','gha'],['ja','jha'],['ba','bha'],['da','dha'],['ḍa','ḍha']],'plain, no breath','breathy');
+  add([['ṭa','ta'],['ṭha','tha'],['ḍa','da'],['ḍha','dha'],['ṇa','na'],['ḷa','la']],'tongue curled back','tongue against the teeth');return f})();
+// why[x] for every wrong letter x: what the pick sounds like next to what the clip actually was
+function lgHeardWhy(l,xs){const L=c=>L_ALL.find(y=>y[0]===c),w={},sc=LG.sc;
+  for(const x of xs){if(x===l[0])continue;const o=L(x);if(!o)continue;const ft=LG_FEAT[o[1]+'|'+l[1]];
+    // one pattern for every pick: "You picked X xa: how it sounds. But the clip was Y ya: how it sounds."
+    const a=ft?ft[0]:o[2],b=ft?ft[1]:l[2],end=t=>/[.!?]$/.test(t)?t:t+'.';
+    w[x]=`You picked ${sc(o[0])} ${rm(o[1])}: ${end(a)} But the clip was ${sc(l[0])} ${rm(l[1])}: ${end(b)}`}return w}
+// letters: dir true = sound → letter, false = letter → sound
+function lgLetterQ(l,dir,pool=L_ALL){const w=lgNear(l,pool),sc=LG.sc;
+  return dir?mcq(`Which letter says ${rm(l[1])} (${l[2]})?`,l[0],w.map(x=>x[0]),[`${rm(l[1])} = ${sc(l[0])}: ${l[2]}.${CONF[l[0]]?` Don't mix it up with ${sc(CONF[l[0]])}.`:''} ${sayL(l[0])}`])
+   :mcq(`What sound is ${lgBig(l[0])}?`,l[1],w.map(x=>x[1]),[`${sc(l[0])} = ${lSay(l)}. ${sayL(l[0])}`])}
+// hear a letter, pick it (letters with no good lone clip are asked by sight instead)
+function lgSoundQ(l,pool=L_ALL){if(LG.noAud&&LG.noAud.has(l[0]))return lgLetterQ(l,true,pool);const w=lgNear(l,pool).map(x=>x[0]);
+  return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${LG.sc(l[0])}: ${lSay(l)}.`],{why:lgHeardWhy(l,w)})}
+// a coverage item for letter lessons: 1st test by sight, 2nd by sight or by ear
+function lgLetterItem(l,n,pool){if(n%2===0)return lgLetterQ(l,false,pool);if(Math.random()<.5||LG.noAud&&LG.noAud.has(l[0]))return lgLetterQ(l,true,pool);return lgSoundQ(l,pool)}
+// pick from a pool without repeating the last n picks (drills)
+const lgNoRep=(st,k,pool,n=8)=>{st[k]=st[k]||[];let x,t=0;do x=pick(pool);while(st[k].includes(x)&&++t<50);st[k].push(x);if(st[k].length>n)st[k].shift();return x};
+// consonant + vowel sign
+function lgSylQ(){const c=pick(CONS),m=pick(MATRA.slice(0,9)),x=c[0]+m[0];return lgQ(`What sound is ${lgBig(x,1.6)}?`,LG.rom1(x),MATRA.slice(0,9).filter(y=>y!==m).map(y=>LG.rom1(c[0]+y[0])),[`${LG.sc(c[0])} + ${LG.sc(m[0])} = ${rm(LG.rom1(x))}.`])}
+function lgTypeQ(st){const N=LG.name;if(Math.random()<.5){const l=lgNoRep(st,'tl',LG.typeLetters||L_ALL);return txt(`Type the ${N} letter for ${rm(l[1])} (${l[2]})`,l[0],[`${rm(l[1])} = ${LG.sc(l[0])}.`],{loose:true,ph:`type in ${N}`})}
+  const w=lgNoRep(st,'tw',LG.typeWords);return txt(`Type the ${N} for <b>${w[1]}</b> (${rm(LG.rom(w[0]))})`,w[0],[`${w[1]} = ${LG.sc(w[0])}.`],{loose:true,ph:`type in ${N}`})}
+function lgHearWordQ(st){const H=LG.hearWords,v=lgNoRep(st,'hw',H),w=v[0],alts=[...LG.mut(w),...shuf(H).slice(0,4).map(x=>x[0])].filter((x,i,a)=>x!==w&&a.indexOf(x)===i).slice(0,3);
+  return mcq(sayQ(w,'Which word did you hear?'),w,alts,[`${LG.sc(w)} (${rm(LG.rom(w))}): ${v[1]}.`])}
+function lgHearMeanQ(st){const H=LG.hearWords,v=lgNoRep(st,'hm',H);return lgQ(sayQ(v[0],'What does it mean?'),v[1],shuf(H.filter(x=>x[1]!==v[1])).slice(0,6).map(x=>x[1]),[`${LG.sc(v[0])} (${rm(LG.rom(v[0]))}) = ${v[1]}.`])}
+function lgHearTypeQ(st){const w=lgNoRep(st,'ht',[...(LG.dictWords||[]),...(LG.hearTypeWords||LG.typeWords).map(x=>x[0])]);return txt(sayQ(w,`Type the word you hear, in ${LG.name}.`),w,[`${LG.sc(w)} (${rm(LG.rom(w))}).`],{loose:true,ph:`type in ${LG.name}`})}
+function lgMeanQ(st){const M=LG.meanWords,v=lgNoRep(st,'mn',M),o=M.filter(x=>x[0]!==v[0]&&x[1]!==v[1]),sc=LG.sc;
+  return Math.random()<.5?lgQ(`What does ${sc(v[0])} mean?`,v[1],shuf(o).slice(0,6).map(x=>x[1]),[`${sc(v[0])} (${rm(LG.rom(v[0]))}) = ${v[1]}.`]):lgQ(`Which word means <b>${v[1]}</b>?`,v[0],shuf(o).slice(0,6).map(x=>x[0]),[`${v[1]} = ${sc(v[0])} (${rm(LG.rom(v[0]))}).`])}
+const lgDigit=d=>String.fromCodePoint(LG.digit0+ +d);
+function lgDigitQ(){const n=R(1,9999),g=String(n).split('').map(lgDigit).join('');return num(`What number is ${lgBig(g,1.5)}?`,n,[`${g.split('').map((c,i)=>LG.sc(c)+' = '+String(n)[i]).join(', ')}.`])}
+// vowels only: vowel letters by sight (both ways) and by ear, and vowel signs on consonants
+function lgVowelQ(st){const r=Math.random(),l=lgNoRep(st,'v',L_VOW,5);return r<.35?lgLetterQ(l,Math.random()<.5,L_VOW):r<.7?lgSoundQ(l,L_VOW):lgSylQ()}
+// the standard Practice hub for a language course; extra drills (an array) go before the mixed test
+function lgDrills(extra=[]){const N=LG.name,V=L_VOW.slice(0,4).map(x=>x[0]).join(' '),C=CONS[0][0],syl=[1,2,3,4].map(i=>C+MATRA[i][0]).join(', ');
+  const MIX=[st=>lgLetterQ(lgNoRep(st,'ml',L_ALL),Math.random()<.4),st=>lgSoundQ(lgNoRep(st,'ms',L_ALL)),()=>lgSylQ(),lgTypeQ,lgHearWordQ,lgHearMeanQ,lgHearTypeQ,lgMeanQ,()=>lgDigitQ()];
+  return [
+ {name:'Letter match',icon:L_VOW[0][0],desc:`Endless: match ${N} letters with their sounds, both ways.`,g:(i,st)=>lgLetterQ(lgNoRep(st,'l',L_ALL),Math.random()<.4)},
+ {name:'Character test',icon:'✓',n:20,desc:'20 different letters, one try each. Pick the right sound for each, then see your score and the ones you missed.',g:(i,st)=>{if(!st.order)st.order=shuf(L_ALL).slice(0,20);return lgLetterQ(st.order[i],false)}},
+ {name:'Sound match',icon:'▶',desc:'Endless: hear a letter, then pick it. Links the sounds to the shapes.',g:(i,st)=>lgSoundQ(lgNoRep(st,'s',L_ALL))},
+ {name:'Vowels',icon:L_VOW[0][0],desc:`Endless, vowels only: vowel letters (${V}…) by sight and by ear, and vowel signs on consonants.`,g:(i,st)=>lgVowelQ(st)},
+ {name:'Vowel signs',icon:C+MATRA[0][0],desc:`Endless: read consonant + vowel-sign syllables (${syl}…).`,g:()=>lgSylQ()},
+ {name:'Word meanings',icon:'?',desc:`Endless: ${N} word → English meaning, and back.`,g:(i,st)=>lgMeanQ(st)},
+ {name:'Type it',icon:'⌨',desc:`Endless: type the ${N} letter for a sound, or the word for an English meaning. Needs a ${N} keyboard.`,g:(i,st)=>lgTypeQ(st)},
+ {name:'Hear the word',icon:'👂',desc:'Endless: hear a common word, then pick how it is spelled or what it means.',g:(i,st)=>Math.random()<.5?lgHearWordQ(st):lgHearMeanQ(st)},
+ {name:'Hear and type',icon:'✎',desc:`Endless dictation: hear a word and type it in ${N}.`,g:(i,st)=>lgHearTypeQ(st)},
+ {name:LG.digitName||`${N} digits`,icon:lgDigit(1),desc:`Endless: read numbers written in ${LG.digitName||N+' digits'} (${lgDigit(0)}–${lgDigit(9)}).`,g:()=>lgDigitQ()},
+ ...extra,
+ {name:'Mixed test',icon:'✓',n:20,desc:'20 questions mixing everything above (seeing, hearing, meaning and typing), then your score and the misses.',g:(i,st)=>pick(MIX)(st)}]}
+
 // ---------- helpers (prefixed gj/GJ to stay clear of engine names) ----------
 const gu=s=>`<span class="gu" lang="gu">${s}</span>`;
 const rm=s=>`<i class="rom">${s}</i>`;
 const gjCap=s=>s[0].toUpperCase()+s.slice(1);
-function gjQ(q,c,cands,steps,o){const w=shuf([...new Set(cands)].filter(x=>x&&x!==c)).slice(0,3);if(!w.length)throw Error('no distractors for '+c);return mcq(q,c,w,steps,o)}
+const gjQ=lgQ;
+// the shared language layer (engine/lang.js) reads this; getters so the word lists can be defined further down
+const LG={name:'Gujarati',sc:s=>gu(s),get rom1(){return gjRom},get rom(){return gjRom},get mut(){return gjMut},digit0:0xAE6,get noAud(){return GJ_NOAUD},
+  get typeLetters(){return L_ALL},get typeWords(){return [...GV,...GJ_COG]},get meanWords(){return [...GV,...GJ_COG]},get hearWords(){return GV},get hearTypeWords(){return GV},get dictWords(){return GJ_DICT_W}};
 // a bank of [question, correct, [wrong…], explanation]
 const gjBank=(items,pre='')=>{const gi=it=>mcq(pre+it[0],it[1],[...new Set(it[2])].filter(x=>x!==it[1]),[it[3]]),g=()=>gi(pick(items));g.items=items;g.gi=gi;g.cover=1;return g};
 const GJ_VO={f:'gu-IN-DhwaniNeural',m:'gu-IN-NiranjanNeural'};
@@ -93,7 +169,6 @@ const L_C2=[['પ','pa','p as in "spin", no puff'],['ફ','pha','p with a puff o
  ['શ','sha','sh as in "ship"'],['ષ','ṣha','also sh: said just like શ'],['સ','sa','s as in "sun"'],['હ','ha','h as in "hat"'],['ળ','ḷa','l with the tongue curled back'],['ક્ષ','ksha','k + sh, one letter'],['જ્ઞ','gna','"gn", often said "gnya"']];
 const L_VOW=[['અ','a','short, like the u in "cup"'],['આ','ā','long, like the a in "father"'],['ઇ','i','short, like the i in "sit"'],['ઈ','ī','long, like the ee in "see"'],['ઉ','u','short, like the u in "put"'],['ઊ','ū','long, like the oo in "food"'],['ઋ','ru','"ru"'],['એ','e','like the e in "café"'],['ઐ','ai','"a-i", like the ai in "aisle"'],['ઓ','o','like the o in "go"'],['ઔ','au','"a-u", like the ou in "out"'],['અં','an','a, with a nasal n']];
 const L_ALL=[...L_C1,...L_C2,...L_VOW];
-const lSay=l=>`${rm(l[1])}: ${l[2]}`;
 const MATRA=[['ા'],['િ'],['ી'],['ુ'],['ૂ'],['ે'],['ૈ'],['ો'],['ૌ'],['ં']];
 const CONS=[...L_C1,...L_C2.slice(0,14)];
 const CONF={'ઘ':'ધ','ધ':'ઘ','ભ':'મ','મ':'ભ','પ':'ષ','ષ':'પ','ટ':'ઠ','ઠ':'ટ','ડ':'ઢ','ઢ':'ડ','ક':'ફ','ફ':'ક','ળ':'લ','લ':'ળ','ણ':'ન','ન':'ણ','શ':'સ','સ':'શ','બ':'વ','વ':'બ','ખ':'બ','દ':'ડ','ય':'થ','થ':'ય','ગ':'ર','ર':'ગ','જ':'ઝ','ઝ':'જ','ચ':'છ','છ':'ચ','ત':'ભ'};
@@ -159,7 +234,6 @@ const GJ_DICT_S=['કેમ છો','મને ખબર નથી','કાલ�
 const GJ_S1=[['હું ઘરે જાઉં છું',['હું ઘરે જઈશ','હું ઘરે ગયો','તું ઘરે જાય છે']],['તમે ક્યાં રહો છો',['તમે ક્યાં હતા','તમે ક્યારે આવશો','તેઓ ક્યાં રહે છે']],['મને ચા ગમે છે',['મને ચા નથી ગમતી','તેને ચા ગમે છે','મને ચા જોઈએ છે']],['આપણે કાલે મળીશું',['અમે કાલે મળ્યા','આપણે આજે મળીએ','તમે કાલે મળશો']],['મેં રોટલી ખાધી',['મેં રોટલી બનાવી','તેણે રોટલી ખાધી','મેં ભાત ખાધો']],['બસ મોડી આવી',['બસ વહેલી આવી','બસ મોડી આવશે','ટ્રેન મોડી આવી']],['દાળ ગરમ છે',['દાળ ઠંડી છે','ચા ગરમ છે','દાળ ગરમ નથી']],['બારી ખોલો',['બારણું ખોલો','બારી બંધ કરો','બારી ખોલ']]];
 function gjAllAudio(){GJ_MP.forEach(p=>{gjFile(p[0]);gjFile(p[2])});GJ_L2.forEach(x=>gjFile(x[0]));GJ_L3.forEach(x=>x[0].forEach(([v,t])=>gjFile(t,v)));GJ_L4.forEach(x=>gjFile(x[0],'m'));GJ_L5.forEach(x=>x[0].forEach(([v,t])=>gjFile(t,v)));
   GJ_DICT_W.forEach((t,i)=>gjFile(t,i%2?'m':'f'));GJ_DICT_S.forEach((t,i)=>gjFile(t,i%2?'m':'f'));GJ_S1.forEach(x=>gjFile(x[0],'m'));L_ALL.forEach(l=>gjFile(l[0]));GV.forEach(v=>gjFile(v[0]));GJ_DICT_W.forEach(t=>gjFile(t));return [...GJ_AUDIO].map(([file,o])=>({file,...o}))}
-const sayQ=(lines,q)=>`${say(lines)}<div style="margin-top:6px">${q}</div>`;
 
 // ---------- generators used by several topics ----------
 function genC1(){const p=pickPr(),f=Math.random()<.5,c=pick([['ઘરે','at home'],['ખુશ','happy'],['તૈયાર','ready'],['અહીં','here'],['ત્યાં','there'],['બીમાર','ill']]),neg=Math.random()<.45;
@@ -187,21 +261,13 @@ function genC6(){const v=pick(GJ_V),p=pickPr(['2s']),f=Math.random()<.5,right=`$
 const asQ=(o,pre='')=>mcq(pre+o.q,o.c,shuf([...new Set(o.w)].filter(x=>x!==o.c)).slice(0,3),o.steps);
 
 // ---------- letter questions (used by R1, W1 and the drills) ----------
-const gjNear=(l,pool)=>{const near=CONF[l[0]]?pool.filter(x=>x[0]===CONF[l[0]]):[];return [...near,...shuf(pool.filter(x=>x!==l))].filter((x,i,a)=>a.indexOf(x)===i&&x[1]!==l[1]).slice(0,3)};
 // letters with no trustworthy lone-letter clip (no voice says a lone ળ right): never played on their own, asked by sight instead
-const GJ_NOAUD=new Set(['ળ']),sayL=c=>GJ_NOAUD.has(c)?'':say(c);
-function gjLetterQ(l,dir,pool=L_ALL){const w=gjNear(l,pool);
-  return dir?mcq(`Which letter says ${rm(l[1])} (${l[2]})?`,l[0],w.map(x=>x[0]),[`${rm(l[1])} = ${gu(l[0])}: ${l[2]}.${CONF[l[0]]?` Don't mix it up with ${gu(CONF[l[0]])}.`:''} ${sayL(l[0])}`])
-   :mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],w.map(x=>x[1]),[`${gu(l[0])} = ${lSay(l)}. ${sayL(l[0])}`])}
-function gjSoundQ(l,pool=L_ALL){if(GJ_NOAUD.has(l[0]))return gjLetterQ(l,true,pool);const w=gjNear(l,pool).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
+const GJ_NOAUD=new Set(['ળ']);
+const gjNear=lgNear,gjLetterQ=lgLetterQ,gjSoundQ=lgSoundQ,gjLetterItem=lgLetterItem,gjHeardWhy=lgHeardWhy,gjNoRep=lgNoRep,gjSylQ=lgSylQ,gjDigitQ=lgDigitQ;
 const gjWordRomQ=(w,pool)=>gjQ(`How do you say ${gu(w)}?`,gjRom(w),[...gjMut(w).map(gjRom),...shuf(pool).slice(0,3).map(gjRom)],[`${gu(w)} = ${rm(gjRom(w))}.`]);
 
 // ---------- coverage parts: each item must be answered right `cover` times before the part ends ----------
 // gi(item,n): n = right answers so far for that item, so the 1st and 2nd tests can go different ways.
-const ckp=(n,t,items,gi,cover=2)=>({n,t,items,gi,cover,g:()=>gi(pick(items),R(0,cover))});
-const LS=s=>s.split(' ').map(x=>{const l=L_ALL.find(y=>y[0]===x);if(!l)throw Error('no letter '+x);return l});
-function gjLetterItem(l,n,pool){if(n%2===0)return gjLetterQ(l,false,pool);if(Math.random()<.5||GJ_NOAUD.has(l[0]))return gjLetterQ(l,true,pool);
-  const w=gjNear(l,pool).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
 const lettersKP=(n,t,ls,pool,cover=2)=>({...ckp(n,t,ls,(l,k)=>gjLetterItem(l,k,pool),cover),mix:cover===1});
 // vowel signs: n even = read the syllable, n odd = find the written syllable
 function gjMatraItem(m,n,set){const c=pick(CONS),s=c[0]+m[0],oth=set.filter(x=>x!==m);
@@ -231,16 +297,6 @@ const GJ_TRAPX=(()=>{const g=['n','m','f'].map(x=>GJ_TRAP.filter(y=>y[1]===x)),o
 const GJ_LOOK=[['ઘ','ધ'],['ભ','મ'],['પ','ષ'],['ટ','ઠ'],['ડ','ઢ'],['ક','ફ'],['ળ','લ'],['બ','વ'],['દ','ડ'],['ય','થ'],['ત','ભ'],['ગ','ર']];
 const GJ_LOOK1=GJ_LOOK.slice(0,6),GJ_LOOK2=GJ_LOOK.slice(6);
 const GJ_SOUND1=[['ક','ખ'],['ગ','ઘ'],['ચ','છ'],['જ','ઝ'],['પ','ફ'],['બ','ભ'],['ત','થ'],['દ','ધ']],GJ_SOUND2=[['ટ','ત'],['ઠ','થ'],['ડ','દ'],['ઢ','ધ'],['ણ','ન'],['ળ','લ']],GJ_SOUNDP=[...GJ_SOUND1,...GJ_SOUND2];
-// What each sound-alike pair differs by, so a wrong pick can be explained as "you heard X, the clip had Y"
-const GJ_FEAT=(()=>{const f={},add=(ps,a,b)=>ps.forEach(([x,y])=>{f[x+y]=[a,b];f[y+x]=[b,a]});
-  add([['ક','ખ'],['ચ','છ'],['પ','ફ'],['ત','થ'],['ટ','ઠ']],'no puff of air','a puff of air');
-  add([['ગ','ઘ'],['જ','ઝ'],['બ','ભ'],['દ','ધ'],['ડ','ઢ']],'plain, no breath','breathy');
-  add(GJ_SOUND2,'tongue curled back','tongue against the teeth');return f})();
-// why[x] for every wrong letter x: what the pick sounds like next to what the clip actually was
-function gjHeardWhy(l,xs){const L=c=>L_ALL.find(y=>y[0]===c),w={};
-  for(const x of xs){if(x===l[0])continue;const o=L(x);if(!o)continue;const ft=GJ_FEAT[x+l[0]];
-    w[x]=ft?`You picked ${gu(o[0])} ${rm(o[1])}: ${ft[0]}. But the clip was ${gu(l[0])} ${rm(l[1])}: ${ft[1]}.`
-      :`You picked ${gu(o[0])} ${rm(o[1])} (${o[2]}), but the clip was ${gu(l[0])} ${rm(l[1])} (${l[2]}).`}return w}
 function GJ_LOOKQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0];return mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],[o[1],...gjNear(l,L_ALL).map(x=>x[1]).filter(x=>x!==o[1])].slice(0,3),[`${gu(l[0])} = ${lSay(l)}. Its look-alike ${gu(o[0])} is ${rm(o[1])}. ${sayL(l[0])}`])}
 function GJ_SOUNDQ(p,k){const l=LS(p[k%2])[0],o=LS(p[1-k%2])[0];if(GJ_NOAUD.has(l[0]))return mcq(`Which letter says ${rm(l[1])} (${l[2]})?`,l[0],[o[0],...gjNear(l,L_ALL).map(x=>x[0]).filter(x=>x!==o[0])].slice(0,3),[`${rm(l[1])} = ${gu(l[0])}: ${l[2]}. Its sound-alike ${gu(o[0])} ${rm(o[1])} is ${o[2]}.`]);const xs=[o[0],...shuf(L_ALL.filter(x=>x!==l&&x!==o)).slice(0,2).map(x=>x[0])];
   return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],xs,[`The clip was ${gu(l[0])} ${rm(l[1])}: ${l[2]}. Its sound-alike ${gu(o[0])} ${rm(o[1])} is ${o[2]}.`],{why:gjHeardWhy(l,xs)})}
@@ -553,29 +609,7 @@ globalThis.GJ_PARTS=capSplit(T,GJ_CAP,GJ_SPLIT_AT,TSPLIT,TSPLIT_AT);
 const STR={C:'Core grammar',R:'Reading',W:'Writing',L:'Listening',S:'Speaking'};
 
 // ---------- practice drills (Learn → Optional → Practice hub; nothing recorded) ----------
-const gjNoRep=(st,k,pool,n=8)=>{st[k]=st[k]||[];let x,t=0;do x=pick(pool);while(st[k].includes(x)&&++t<50);st[k].push(x);if(st[k].length>n)st[k].shift();return x};
-function gjSylQ(){const c=pick(CONS),m=pick(MATRA.slice(0,9)),x=c[0]+m[0];return gjQ(`What sound is ${gu(`<span style="font-size:1.6em">${x}</span>`)}?`,gjRom(x),MATRA.slice(0,9).filter(y=>y!==m).map(y=>gjRom(c[0]+y[0])),[`${gu(c[0])} + ${gu(m[0])} = ${rm(gjRom(x))}.`])}
-function gjTypeQ(st){if(Math.random()<.5){const l=gjNoRep(st,'tl',L_ALL);return txt(`Type the Gujarati letter for ${rm(l[1])} (${l[2]})`,l[0],[`${rm(l[1])} = ${gu(l[0])}.`],{loose:true,ph:'type in Gujarati'})}
-  const w=gjNoRep(st,'tw',[...GV,...GJ_COG]);return txt(`Type the Gujarati for <b>${w[1]}</b> (${rm(gjRom(w[0]))})`,w[0],[`${w[1]} = ${gu(w[0])}.`],{loose:true,ph:'type in Gujarati'})}
-function gjHearWordQ(st){const v=gjNoRep(st,'hw',GV),w=v[0],alts=[...gjMut(w),...shuf(GV).slice(0,4).map(x=>x[0])].filter((x,i,a)=>x!==w&&a.indexOf(x)===i).slice(0,3);
-  return mcq(sayQ(w,'Which word did you hear?'),w,alts,[`${gu(w)} (${rm(gjRom(w))}): ${v[1]}.`])}
-function gjHearMeanQ(st){const v=gjNoRep(st,'hm',GV);return gjQ(sayQ(v[0],'What does it mean?'),v[1],shuf(GV).slice(0,6).map(x=>x[1]),[`${gu(v[0])} (${rm(gjRom(v[0]))}) = ${v[1]}.`])}
-function gjHearTypeQ(st){const w=gjNoRep(st,'ht',[...GJ_DICT_W,...GV.map(x=>x[0])]);return txt(sayQ(w,'Type the word you hear, in Gujarati.'),w,[`${gu(w)} (${rm(gjRom(w))}).`],{loose:true,ph:'type in Gujarati'})}
-function gjMeanQ(st){const v=gjNoRep(st,'mn',[...GV,...GJ_COG]);return Math.random()<.5?gjQ(`What does ${gu(v[0])} mean?`,v[1],shuf([...GV,...GJ_COG]).slice(0,6).map(x=>x[1]),[`${gu(v[0])} (${rm(gjRom(v[0]))}) = ${v[1]}.`]):gjQ(`Which word means <b>${v[1]}</b>?`,v[0],shuf([...GV,...GJ_COG]).slice(0,6).map(x=>x[0]),[`${v[1]} = ${gu(v[0])} (${rm(gjRom(v[0]))}).`])}
-function gjDigitQ(){const n=R(1,9999),g=String(n).split('').map(d=>String.fromCodePoint(0xAE6+ +d)).join('');return num(`What number is ${gu(`<span style="font-size:1.5em">${g}</span>`)}?`,n,[`${g.split('').map((c,i)=>gu(c)+' = '+String(n)[i]).join(', ')}.`])}
-const GJ_MIX=[st=>gjLetterQ(gjNoRep(st,'ml',L_ALL),Math.random()<.4),st=>gjSoundQ(gjNoRep(st,'ms',L_ALL)),()=>gjSylQ(),gjTypeQ,gjHearWordQ,gjHearMeanQ,gjHearTypeQ,gjMeanQ,()=>gjDigitQ()];
-const DRILLS=[
- {name:'Letter match',icon:'અ',desc:'Endless: match Gujarati letters with their sounds, both ways.',g:(i,st)=>gjLetterQ(gjNoRep(st,'l',L_ALL),Math.random()<.4)},
- {name:'Character test',icon:'✓',n:20,desc:'20 different letters, one try each. Pick the right sound for each, then see your score and the ones you missed.',g:(i,st)=>{if(!st.order)st.order=shuf(L_ALL).slice(0,20);return gjLetterQ(st.order[i],false)}},
- {name:'Sound match',icon:'▶',desc:'Endless: hear a letter, then pick it. Links the sounds to the shapes.',g:(i,st)=>gjSoundQ(gjNoRep(st,'s',L_ALL))},
- {name:'Vowels',icon:'અ',desc:'Endless, vowels only: vowel letters (અ આ ઇ ઈ…) by sight and by ear, and vowel signs on consonants.',g:(i,st)=>{const r=Math.random(),l=gjNoRep(st,'v',L_VOW,5);return r<.35?gjLetterQ(l,Math.random()<.5,L_VOW):r<.7?gjSoundQ(l,L_VOW):gjSylQ()}},
- {name:'Vowel signs',icon:'કા',desc:'Endless: read consonant + vowel-sign syllables (કિ, કી, કુ, કૂ…).',g:()=>gjSylQ()},
- {name:'Word meanings',icon:'?',desc:'Endless: Gujarati word → English meaning, and back.',g:(i,st)=>gjMeanQ(st)},
- {name:'Type it',icon:'⌨',desc:'Endless: type the Gujarati letter for a sound, or the word for an English meaning. Needs a Gujarati keyboard.',g:(i,st)=>gjTypeQ(st)},
- {name:'Hear the word',icon:'👂',desc:'Endless: hear a common word, then pick how it is spelled or what it means.',g:(i,st)=>Math.random()<.5?gjHearWordQ(st):gjHearMeanQ(st)},
- {name:'Hear and type',icon:'✎',desc:'Endless dictation: hear a word and type it in Gujarati.',g:(i,st)=>gjHearTypeQ(st)},
- {name:'Gujarati digits',icon:'૧',desc:'Endless: read numbers written in Gujarati digits (૦–૯).',g:()=>gjDigitQ()},
- {name:'Mixed test',icon:'✓',n:20,desc:'20 questions mixing everything above (seeing, hearing, meaning and typing), then your score and the misses.',g:(i,st)=>pick(GJ_MIX)(st)}];
+const DRILLS=lgDrills();
 //</core>
 document.head.insertAdjacentHTML('beforeend',`<style>.rom{padding-right:.14em}.gu{font-size:1.28em;line-height:1.55}.opt .gu,.opt{font-feature-settings:normal}.gh{font-size:1.08em}.gsay{display:inline-flex;gap:6px;margin:6px 0;flex-wrap:wrap}.gsay .btn{min-height:40px;padding:6px 14px}.gsay .btn.on{outline:2px solid var(--hi)}</style>`);
 // the options and answers are plain Gujarati strings: give them the Gujarati font size too
