@@ -193,7 +193,7 @@ const GJ_NOAUD=new Set(['ળ']),sayL=c=>GJ_NOAUD.has(c)?'':say(c);
 function gjLetterQ(l,dir,pool=L_ALL){const w=gjNear(l,pool);
   return dir?mcq(`Which letter says ${rm(l[1])} (${l[2]})?`,l[0],w.map(x=>x[0]),[`${rm(l[1])} = ${gu(l[0])}: ${l[2]}.${CONF[l[0]]?` Don't mix it up with ${gu(CONF[l[0]])}.`:''} ${sayL(l[0])}`])
    :mcq(`What sound is ${gu(`<span style="font-size:1.8em">${l[0]}</span>`)}?`,l[1],w.map(x=>x[1]),[`${gu(l[0])} = ${lSay(l)}. ${sayL(l[0])}`])}
-function gjSoundQ(l){if(GJ_NOAUD.has(l[0]))return gjLetterQ(l,true);const w=gjNear(l,L_ALL).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
+function gjSoundQ(l,pool=L_ALL){if(GJ_NOAUD.has(l[0]))return gjLetterQ(l,true,pool);const w=gjNear(l,pool).map(x=>x[0]);return mcq(sayQ(l[0],'Which letter did you hear?'),l[0],w,[`The clip was ${gu(l[0])}: ${lSay(l)}.`],{why:gjHeardWhy(l,w)})}
 const gjWordRomQ=(w,pool)=>gjQ(`How do you say ${gu(w)}?`,gjRom(w),[...gjMut(w).map(gjRom),...shuf(pool).slice(0,3).map(gjRom)],[`${gu(w)} = ${rm(gjRom(w))}.`]);
 
 // ---------- coverage parts: each item must be answered right `cover` times before the part ends ----------
@@ -568,6 +568,7 @@ const DRILLS=[
  {name:'Letter match',icon:'અ',desc:'Endless: match Gujarati letters with their sounds, both ways.',g:(i,st)=>gjLetterQ(gjNoRep(st,'l',L_ALL),Math.random()<.4)},
  {name:'Character test',icon:'✓',n:20,desc:'20 different letters, one try each. Pick the right sound for each, then see your score and the ones you missed.',g:(i,st)=>{if(!st.order)st.order=shuf(L_ALL).slice(0,20);return gjLetterQ(st.order[i],false)}},
  {name:'Sound match',icon:'▶',desc:'Endless: hear a letter, then pick it. Links the sounds to the shapes.',g:(i,st)=>gjSoundQ(gjNoRep(st,'s',L_ALL))},
+ {name:'Vowels',icon:'અ',desc:'Endless, vowels only: vowel letters (અ આ ઇ ઈ…) by sight and by ear, and vowel signs on consonants.',g:(i,st)=>{const r=Math.random(),l=gjNoRep(st,'v',L_VOW,5);return r<.35?gjLetterQ(l,Math.random()<.5,L_VOW):r<.7?gjSoundQ(l,L_VOW):gjSylQ()}},
  {name:'Vowel signs',icon:'કા',desc:'Endless: read consonant + vowel-sign syllables (કિ, કી, કુ, કૂ…).',g:()=>gjSylQ()},
  {name:'Word meanings',icon:'?',desc:'Endless: Gujarati word → English meaning, and back.',g:(i,st)=>gjMeanQ(st)},
  {name:'Type it',icon:'⌨',desc:'Endless: type the Gujarati letter for a sound, or the word for an English meaning. Needs a Gujarati keyboard.',g:(i,st)=>gjTypeQ(st)},
@@ -578,7 +579,7 @@ const DRILLS=[
 //</core>
 document.head.insertAdjacentHTML('beforeend',`<style>.rom{padding-right:.14em}.gu{font-size:1.28em;line-height:1.55}.opt .gu,.opt{font-feature-settings:normal}.gh{font-size:1.08em}.gsay{display:inline-flex;gap:6px;margin:6px 0;flex-wrap:wrap}.gsay .btn{min-height:40px;padding:6px 14px}.gsay .btn.on{outline:2px solid var(--hi)}</style>`);
 // the options and answers are plain Gujarati strings: give them the Gujarati font size too
-(()=>{const mo=new MutationObserver(()=>{document.querySelectorAll('#run .opt:not([data-g]),#run .m:not([data-g])').forEach(e=>{e.dataset.g=1;if(/[ऀ-ॿ઀-૿]/.test(e.textContent)){e.style.fontSize='1.15em'}})});const r=document.getElementById('run');if(r)mo.observe(r,{childList:true,subtree:true})})();
+(()=>{const mo=new MutationObserver(()=>{document.querySelectorAll('#run .opt:not([data-g]),#run .popt:not([data-g]),#run .m:not([data-g])').forEach(e=>{e.dataset.g=1;if(/[ऀ-ॿ઀-૿]/.test(e.textContent)){e.style.fontSize='1.15em'}})});const r=document.getElementById('run');if(r)mo.observe(r,{childList:true,subtree:true})})();
 // audio: ▶ Play / Slow buttons; dialogues play line by line
 let GJ_A=null;
 function gjPlay(box,rate){if(GJ_A){GJ_A.onended=null;GJ_A.pause()}const fs=box.dataset.f.split(' ');let i=0;
