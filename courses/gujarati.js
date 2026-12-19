@@ -91,7 +91,8 @@ const lgIsNum=w=>[...w].every(ch=>{const d=ch.codePointAt(0)-LG.digit0;return d>
 const lgOneSyl=w=>{const a=[...w];let n=0;a.forEach((ch,i)=>{if(!/\p{M}/u.test(ch)&&!(i&&(a[i-1].codePointAt(0)&0x7F)===0x4D))n++});return n===1};
 // a list of 3+ single letters or syllables ("ત થ દ ધ") is split into its letters; a phrase stays whole
 const lgSplit=s=>{const t=s.split(/[\s,]+/).filter(Boolean);return (t.length>=3||/,/.test(s))&&t.length>1&&t.every(lgOneSyl)?t:[s]};
-function lgRuns(h){const c=LG.re.source,re=new RegExp(`${c}+(?:[\\s,?!।]+${c}+)*`,'g');return [...new Set((lgPlain(h).match(re)||[]).flatMap(s=>lgSplit(s.trim())))].filter(w=>w&&!lgIsNum(w)&&!(LG.noAud&&LG.noAud.has(w))&&lgHas(w))}
+// a run with no letter in it (a lone sign like ं or ઁ, quoted while teaching it) has nothing to say, so it gets no clip
+function lgRuns(h){const c=LG.re.source,re=new RegExp(`${c}+(?:[\\s,?!।]+${c}+)*`,'g');return [...new Set((lgPlain(h).match(re)||[]).flatMap(s=>lgSplit(s.trim())))].filter(w=>w&&/\p{L}/u.test(w)&&!lgIsNum(w)&&!(LG.noAud&&LG.noAud.has(w))&&lgHas(w))}
 const lgSayBox=(ws,lab='▶ Play')=>`<span class="gsay" data-f="${ws.map(w=>LG.file(w)).join(' ')}"><button type="button" class="btn ghost" data-sp="1">${lab}</button><button type="button" class="btn ghost" data-sp="0.7">Slow</button></span>`;
 // lesson explanation: every word it teaches (in the text, and the first field of each item) as a tap-to-hear chip, plus "hear them all"
 function lgTeachWords(kp){const ws=[];const add=h=>{for(const w of lgRuns(h))if(!ws.includes(w))ws.push(w)};add(kp.t||'');
