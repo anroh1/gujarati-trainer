@@ -67,7 +67,8 @@ function footer(){const f=document.querySelector('footer.conly');if(!f||f.queryS
   f.querySelector('#gjsync').onclick=openDlg;
   if(typeof APP_VER!=='undefined')f.insertAdjacentHTML('beforeend',` <span class="note" id="gjver" style="margin-left:8px">App version ${APP_VER}</span>`);
   f.insertAdjacentHTML('beforeend',` <button type="button" class="btn ghost" id="gjnew" style="margin-left:8px;min-height:32px;padding:4px 10px">What's new</button>`);
-  f.querySelector('#gjnew').onclick=openLog}
+  f.querySelector('#gjnew').onclick=openLog;
+  const pl=document.getElementById('t-plan');if(pl){pl.style.cssText='margin-left:8px;min-height:32px;padding:4px 10px';f.append(pl)}}
 // changelog.json (newest first): [{v, date, notes:[…]}]
 const clEsc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const clLoad=()=>fetch('changelog.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]);
