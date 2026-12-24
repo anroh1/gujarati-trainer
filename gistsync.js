@@ -65,23 +65,12 @@ setInterval(()=>{if(document.visibilityState==='visible')resync('timer')},5*60*1
 function footer(){const f=document.querySelector('footer.conly');if(!f||f.querySelector('#gjsync'))return;
   f.insertAdjacentHTML('beforeend',` <button type="button" class="btn ghost" id="gjsync" style="margin-left:8px;min-height:32px;padding:4px 10px">Sync settings</button>`);
   f.querySelector('#gjsync').onclick=openDlg;
-  if(typeof APP_VER!=='undefined')f.insertAdjacentHTML('beforeend',` <span class="note" id="gjver" style="margin-left:8px">App version ${APP_VER}</span>`);
-  f.insertAdjacentHTML('beforeend',` <button type="button" class="btn ghost" id="gjnew" style="margin-left:8px;min-height:32px;padding:4px 10px">What's new</button>`);
-  f.querySelector('#gjnew').onclick=openLog;
-  const pl=document.getElementById('t-plan');if(pl){pl.style.cssText='margin-left:8px;min-height:32px;padding:4px 10px';f.append(pl)}}
-// changelog.json (newest first): [{v, date, notes:[…]}]
-const clEsc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const clLoad=()=>fetch('changelog.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]);
-async function openLog(){let d=document.getElementById('gjlog');if(d)d.remove();const L=await clLoad();
-  document.body.insertAdjacentHTML('beforeend',`<dialog id="gjlog" style="max-width:600px;width:92vw;max-height:85vh;border:1px solid var(--line);border-radius:10px;background:var(--bg,#15171c);color:inherit;padding:18px">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">What's new</h3><button type="button" class="btn ghost" id="gjlogx" aria-label="Close" style="min-height:32px;padding:2px 12px">×</button></div>
-  ${L.length?L.map(e=>`<h4 style="margin:1.1em 0 .3em">${clEsc(e.v)} <span class="note" style="font-weight:400">· ${clEsc(e.date)}</span></h4><ul style="margin:0;padding-left:1.2em">${e.notes.map(n=>`<li style="margin:.25em 0">${clEsc(n)}</li>`).join('')}</ul>`).join(''):'<p class="note">The list of changes needs a connection the first time.</p>'}</dialog>`);
-  d=document.getElementById('gjlog');document.getElementById('gjlogx').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal()}
+  if(typeof APP_VER!=='undefined')f.insertAdjacentHTML('beforeend',` <span class="note" id="gjver" style="margin-left:8px">App version ${APP_VER}</span>`);}
 // a new version has downloaded and taken over: say so, with a button to load it
 window.gjUpdateReady=function(){if(document.getElementById('gjupd'))return;
   document.body.insertAdjacentHTML('beforeend',`<div id="gjupd" role="status" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:12px;align-items:flex-start;width:min(560px,92vw);box-sizing:border-box;padding:10px 14px;border-radius:10px;background:#1f3a2a;border:1px solid #4caf7a;color:#e9e9ec;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:92vw">
   <div style="flex:1;min-width:0"><div>A new version of the app is ready<span id="gjupdn"></span>.</div><div id="gjupdl"></div></div><div style="display:flex;gap:8px;flex-shrink:0"><button type="button" class="btn go" id="gjupdgo" style="min-height:32px;padding:4px 12px">Reload</button><button type="button" class="btn ghost" id="gjupdx" style="min-height:32px;padding:4px 10px">Later</button></div></div>`);
-  clLoad().then(L=>{const e=L[0],n=document.getElementById('gjupdn');if(e&&n){n.textContent=` (${e.v})`;document.getElementById('gjupdl').insertAdjacentHTML('beforeend',`<ul style="margin:6px 0 0;padding-left:1.2em;font-size:.92em;max-height:40vh;overflow:auto">${e.notes.slice(0,3).map(x=>`<li>${clEsc(x)}</li>`).join('')}</ul>`)}});
+  HUB.news().then(L=>{const e=L[0],n=document.getElementById('gjupdn');if(e&&n){n.textContent=` (${e.v})`;document.getElementById('gjupdl').insertAdjacentHTML('beforeend',`<ul style="margin:6px 0 0;padding-left:1.2em;font-size:.92em;max-height:40vh;overflow:auto">${e.notes.slice(0,3).map(x=>`<li>${HUB.esc(x)}</li>`).join('')}</ul>`)}});
   document.getElementById('gjupdgo').onclick=()=>location.reload();document.getElementById('gjupdx').onclick=()=>document.getElementById('gjupd').remove()};
 function openDlg(){let d=document.getElementById('gjdlg');if(d)d.remove();const c=cfg();
   document.body.insertAdjacentHTML('beforeend',`<dialog id="gjdlg" style="max-width:520px;width:92vw;border:1px solid var(--line);border-radius:10px;background:var(--bg,#15171c);color:inherit;padding:18px">
