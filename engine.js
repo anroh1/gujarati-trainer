@@ -448,7 +448,7 @@ async function copyText(t,btn,msg){try{await navigator.clipboard.writeText(t);bt
 // q.why (optional) {wrong option: html}: what that particular wrong pick means, shown above the worked solution
 function fbHTML(q,g,raw,id=cur&&cur.id){const y=yours(q,raw??lastRaw);return `<div class="fb ${g.ok?'ok':'no'}" role="status" tabindex="-1"><h4>${g.ok?'Correct':'Not quite'}</h4>${y!=null?`<div>Your answer: <span class="m">${yoursH(q,raw??lastRaw)}</span></div>`:''}<div class="ansl">Answer: ${ansH(q)}</div>${ext('fb',q)}${!g.ok&&q.why&&y&&q.why[y]?`<p class="why">${q.why[y]}</p>`:''}${g.ok?`<details><summary>Worked solution</summary>${stepsHTML(q.steps)}</details>`:`${stepsHTML(q.steps)}${vizHTML(q.viz,'Watch this question worked through')}`}${fbTools(q,raw??lastRaw,id,g.ok)}</div>`}
 // A lesson is a stack of panels (explanation, example, then one per question), like Math Academy's lesson page.
-const ansH=q=>q.kind==='multi'?q.parts.map(p=>`<span class="ap">${p.label}: <span class="m">${p.show}</span></span>`).join(''):`<span class="m">${q.show}</span>`;
+const ansH=q=>q.kind==='multi'?q.parts.map(p=>`<span class="ap">${p.label}${/=\s*$/.test(p.label)?'':':'} <span class="m">${p.show}</span></span>`).join(''):`<span class="m">${q.show}</span>`;
 function exHTML(q,kv){return `<div class="ex pan"><h3 class="ph">Example</h3><div class="q">${q.q}</div><div class="exl">Explanation</div>${stepsHTML(q.steps)}<div class="ansl">Answer: ${ansH(q)}</div>${ext('fb',q)}</div>${vizHTML(q.viz||kv)}`}
 function pips(c,w){return `<span class="pips" aria-label="${c} correct in a row, ${w} mistakes">${[0,1].map(i=>`<i class="${i<c?'on':''}"></i>`).join('')}${[...Array(Math.max(3,w)).keys()].map(i=>`<i class="${i<w?'x':''}" style="${i<w?'':'border-color:var(--line)'}"></i>`).join('')}</span>`}
 // EXT: optional extensions from a course layer (lang.js): teach(kp) → html under a part's explanation, fb(q) → html under an answer
@@ -634,13 +634,15 @@ function covDone(c,k){return covNs(k).every((n,i)=>(c.cov[i]||0)>=n)}
 const hasProd=id=>typeof lgProd==='function'&&lgProdTopic(id);
 // a course with its own language layer (Japanese) may have no lgReady
 const shownFirst=(q,c)=>typeof lgReady!=='function'||lgReady(q,c);
-function prodQ(gen,c,id){if(hasProd(id))for(let i=0;i<14;i++){const q=lgProd(gen(),id);if(q&&shownFirst(q,c)&&!(c.seen||(c.seen=[])).includes(qId(q))&&(i>8||!clash(c,q)))return qShown(c,q)}return freshQ(gen,c)}
+// a question as a typed one, or null. Word lessons: only "Meaning → word" (lang.js lgWordProd), in reviews and quizzes
+const typesWord=id=>!!TOP[id].vocab&&typeof lgWordProd==='function',asProd=(q,id)=>hasProd(id)?lgProd(q,id):typesWord(id)?lgWordProd(q):null;
+function prodQ(gen,c,id){if(hasProd(id)||typesWord(id))for(let i=0;i<14;i++){const q=asProd(gen(),id);if(q&&shownFirst(q,c)&&!(c.seen||(c.seen=[])).includes(qId(q))&&(i>8||!clash(c,q)))return qShown(c,q)}return freshQ(gen,c)}
 // two separate days with every produced answer right, before a topic's reviews may spread out
 const PROD_DAYS=2,PROD_REP=2,dayKey=t=>new Date(t).toLocaleDateString('sv'),prodHeld=id=>hasProd(id)&&(S.t[id]?.pd||[]).length<PROD_DAYS&&canProd(id);
 // The build works this out for the whole course (precompute.js); without its list each lesson is tried the first time it matters.
 const CANP=PRODS?Object.fromEntries(T.map(t=>[t.id,PRODS.has(t.id)])):{};function canProd(id){if(!(id in CANP)){CANP[id]=false;for(const k of TOP[id].kp){for(let i=0;i<10&&!CANP[id];i++){try{if(lgProd(k.g(),id))CANP[id]=true}catch(e){}}}}return CANP[id]}
 function prodNote(c,q,ok){if(q.prod){c.pr=(c.pr||0)+1;if(!ok||q._cue)c.prX=(c.prX||0)+1}}
-function prodDone(c){if(!c.pr||c.prX)return;const s=st(c.id),d=dayKey(Date.now());s.pd=[...new Set([...(s.pd||[]),d])].slice(-PROD_DAYS)}
+function prodDone(c){if(!c.pr||c.prX||!hasProd(c.id))return;const s=st(c.id),d=dayKey(Date.now());s.pd=[...new Set([...(s.pd||[]),d])].slice(-PROD_DAYS)}
 // Retrieve first, hint second: the first letter of a gap appears only after a try that didn't match (which may be another good word) or an empty Check. Right after that counts, but not as a clean production.
 const cueOn=q=>{if(q.cue&&!q._cue){q._cue=1;q.q=q.q.replaceAll('<span class="cl" hidden>','<span class="cl">')}return q};
 function cueUp(q,raw){if(!q.cue||q._cue)return false;cueOn(q);document.querySelectorAll('#run .stp.now .cl').forEach(e=>{e.hidden=false});let n=$('#pnear');if(!n){$('#in0').insertAdjacentHTML('afterend','<span class="note" id="pnear" role="status"></span>');n=$('#pnear')}const bad=raw?prodWrong(q,raw):[];n.textContent=bad.length?` Check ${bad.join(' and ')}. The rest is right.`:' Try again: it starts with the letter shown.';$('#in0').focus();return true}
@@ -653,7 +655,7 @@ function askAgain(q,raw){if(!q.prod)return false;if(q._near||!prodNear(q,raw))re
 const dayNo=()=>Math.floor(Date.now()/DAY),iqKey=(id,k)=>TOP[id].vocab?0:k;
 function itemQ(c,id,k,prod){const K=TOP[id].kp[k],it=kpItems(K),gi=kpGi(K);if(!it||!gi)return null;const key=iqKey(id,k),v=S.t[id]?.iq?.[key]||{},used=c.iqs||(c.iqs=[]),free=it.map((_,i)=>i).filter(i=>!used.includes(key+':'+i));if(!free.length)return null;
   const ord=shuf(free).sort((a,b)=>(v[a]||0)-(v[b]||0));
-  for(const i of ord.slice(0,6)){let q=gi(it[i],1);if(prod&&hasProd(id))q=lgProd(q,id)||q;if(clash(c,q))continue;used.push(key+':'+i);q.iq=[id,key,i];return qShown(c,q)}
+  for(const i of ord.slice(0,6)){let q=gi(it[i],1);if(prod)q=asProd(q,id)||q;if(clash(c,q))continue;used.push(key+':'+i);q.iq=[id,key,i];return qShown(c,q)}
   return null}
 function itemMark(q,ok){if(!q.iq)return;const [id,k,i]=q.iq,s=S.t[id];if(!s)return;const z=s.iq=s.iq||{};(z[k]=z[k]||{})[i]=ok&&!q.back?dayNo():0}
 // question i of a review. All but the second are produced. Some come from learned sibling lessons, so forms that get confused sit side by side and the rule has to be chosen.
@@ -767,7 +769,7 @@ function startReview(id){if(quizDue()){startQuiz();return}if(lpWas('review')?.c.
   cur={type:'review',id,qs:[],i:0,res:[],kps,hist:[],segs:[],seen:[],t0:Date.now(),tl:Date.now(),rec:[],need,wl:revWL(need),early:!isDue(id)&&!S.remed.includes(id)?1:0,due0:T.filter(x=>x.id!==id&&isDue(x.id)).map(x=>x.id)};cur.qs=[...Array(need).keys()].map(i=>reviewQ(cur,i));render()}
 function startQuiz(){if(lpBack2('quiz'))return;let pool=T.filter(x=>learned(x.id));if(!pool.length){cur={type:'msg',h:'Nothing to quiz yet',p:'Learn a few skills first. Quizzes only cover what you have learned.'};render();return}
   const n=Math.min(QUIZ_N,Math.max(4,pool.length));const items=[];const w=x=>1/(1+(S.t[x.id].rep||0));
-  const bag=shuf(pool);while(items.length<n){let tot=bag.reduce((a,x)=>a+w(x),0),r=Math.random()*tot,pk=bag[0];for(const x of bag){r-=w(x);if(r<=0){pk=x;break}}if(items.filter(i=>i.id===pk.id).length<(pool.length<n?2:1)||pool.length<4){const qc={};let q;for(let t=0;t<20;t++){q=pick(pk.kp).g();if(hasProd(pk.id)&&canProd(pk.id))for(let u=0,p=null;u<10&&!p&&q.kind==='mcq';u++){p=lgProd(q,pk.id);q=p||pick(pk.kp).g()}if(!items.slice(-RECENT).some(x=>sameItem(x.q,q)))break}items.push({id:pk.id,q:cueOn(q)})}}
+  const bag=shuf(pool);while(items.length<n){let tot=bag.reduce((a,x)=>a+w(x),0),r=Math.random()*tot,pk=bag[0];for(const x of bag){r-=w(x);if(r<=0){pk=x;break}}if(items.filter(i=>i.id===pk.id).length<(pool.length<n?2:1)||pool.length<4){const qc={};let q;for(let t=0;t<20;t++){q=pick(pk.kp).g();if(hasProd(pk.id)?canProd(pk.id):typesWord(pk.id))for(let u=0,p=null;u<10&&!p&&q.kind==='mcq';u++){p=asProd(q,pk.id);q=p||pick(pk.kp).g()}if(!items.slice(-RECENT).some(x=>sameItem(x.q,q)))break}items.push({id:pk.id,q:cueOn(q)})}}
   cur={type:'quiz',items,i:0,res:[],t0:Date.now(),end:Date.now()+12*6e4};clearInterval(tick);tick=setInterval(clockTick,1000);render()}
 // scheduled quiz (20 Dec 2026): one comes due after every QUIZ_XP earned since the last quiz (needs 5 mastered skills).
 // While it's due it is the only task: lessons and reviews wait until it's done. There is no optional quiz any more.
